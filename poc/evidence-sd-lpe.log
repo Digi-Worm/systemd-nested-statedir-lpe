@@ -1,0 +1,105 @@
+== [1] before: root-owned secret, NOT readable by testuser ==
+drwxr-xr-x 3 root root 4096 Dec 17 09:54 /var/tmp/canary-sd-lpe/target
+drwx------ 2 root root 4096 Dec 17 09:54 /var/tmp/canary-sd-lpe/target/db
+db: root:root 700
+secret: root:root 600
+   testuser: cat: /var/tmp/canary-sd-lpe/target/db/secret: Permission denied
+== [2] first unit start: creates /var/lib/execdir-nested-mid and .../data/db owned by testuser ==
+Bus n/a: changing state UNSET → OPENING
+sd-bus: starting bus by connecting to /run/dbus/system_bus_socket...
+Bus n/a: changing state OPENING → AUTHENTICATING
+Bus n/a: changing state AUTHENTICATING → HELLO
+Sent message type=method_call sender=n/a destination=org.freedesktop.DBus path=/org/freedesktop/DBus interface=org.freedesktop.DBus member=Hello cookie=1 reply_cookie=0 signature=n/a error-name=n/a error-message=n/a
+Got message type=method_return sender=org.freedesktop.DBus destination=:1.7 path=n/a interface=n/a member=n/a  cookie=1 reply_cookie=1 signature=s error-name=n/a error-message=n/a
+Bus n/a: changing state HELLO → RUNNING
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1 interface=org.freedesktop.systemd1.Manager member=StartTransientUnit cookie=2 reply_cookie=0 signature=ssa(sv)a(sa(sv)) error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=259 reply_cookie=2 signature=o error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=Get cookie=3 reply_cookie=0 signature=ss error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=280 reply_cookie=3 signature=v error-name=n/a error-message=n/a
+Running as unit: run-p163-i4609897.service
+Sent message type=method_call sender=n/a destination=org.freedesktop.DBus path=/org/freedesktop/DBus interface=org.freedesktop.DBus member=AddMatch cookie=4 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=5 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=289 reply_cookie=5 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=org.freedesktop.DBus destination=:1.7 path=/org/freedesktop/DBus interface=org.freedesktop.DBus member=NameAcquired  cookie=2 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=org.freedesktop.DBus destination=:1.7 path=n/a interface=n/a member=n/a  cookie=3 reply_cookie=4 signature=n/a error-name=n/a error-message=n/a
+Match type='signal',sender='org.freedesktop.systemd1',path='/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged' successfully installed.
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=281 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=6 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=290 reply_cookie=6 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=282 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=7 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=293 reply_cookie=7 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=283 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=8 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=296 reply_cookie=8 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=284 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/run_2dp163_2di4609897_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=9 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.7 path=n/a interface=n/a member=n/a  cookie=299 reply_cookie=9 signature=a{sv} error-name=n/a error-message=n/a
+Bus n/a: changing state RUNNING → CLOSED
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6ms
+             CPU time consumed: 5ms
+                   Memory peak: 2.4M (swap: 0B)
+== [3] service user swaps the INTERMEDIATE 'data' directory for a symlink to the root-owned target ==
+total 16
+drwxr-xr-x 3 testuser testuser 4096 Dec 17 09:54 .
+drwxr-xr-x 1 root     root     4096 Dec 17 09:54 ..
+lrwxrwxrwx 1 testuser testuser   29 Dec 17 09:54 data -> /var/tmp/canary-sd-lpe/target
+drwxr-xr-x 3 root     root     4096 Dec 17 09:54 data.old
+== [4] unit starts again (restart): vulnerable PID1 follows the intermediate symlink ==
+Bus n/a: changing state UNSET → OPENING
+sd-bus: starting bus by connecting to /run/dbus/system_bus_socket...
+Bus n/a: changing state OPENING → AUTHENTICATING
+Bus n/a: changing state AUTHENTICATING → HELLO
+Sent message type=method_call sender=n/a destination=org.freedesktop.DBus path=/org/freedesktop/DBus interface=org.freedesktop.DBus member=Hello cookie=1 reply_cookie=0 signature=n/a error-name=n/a error-message=n/a
+Got message type=method_return sender=org.freedesktop.DBus destination=:1.8 path=n/a interface=n/a member=n/a  cookie=1 reply_cookie=1 signature=s error-name=n/a error-message=n/a
+Bus n/a: changing state HELLO → RUNNING
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1 interface=org.freedesktop.systemd1.Manager member=StartTransientUnit cookie=2 reply_cookie=0 signature=ssa(sv)a(sa(sv)) error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.8 path=n/a interface=n/a member=n/a  cookie=309 reply_cookie=2 signature=o error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=Get cookie=3 reply_cookie=0 signature=ss error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.8 path=n/a interface=n/a member=n/a  cookie=338 reply_cookie=3 signature=v error-name=n/a error-message=n/a
+Running as unit: test-execdir-lpe.service; invocation ID: ec717768452f41c0b96bfb853f4384de
+Sent message type=method_call sender=n/a destination=org.freedesktop.DBus path=/org/freedesktop/DBus interface=org.freedesktop.DBus member=AddMatch cookie=4 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=5 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.8 path=n/a interface=n/a member=n/a  cookie=339 reply_cookie=5 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=org.freedesktop.DBus destination=:1.8 path=/org/freedesktop/DBus interface=org.freedesktop.DBus member=NameAcquired  cookie=2 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=org.freedesktop.DBus destination=:1.8 path=n/a interface=n/a member=n/a  cookie=3 reply_cookie=4 signature=n/a error-name=n/a error-message=n/a
+Match type='signal',sender='org.freedesktop.systemd1',path='/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged' successfully installed.
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=340 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=6 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.8 path=n/a interface=n/a member=n/a  cookie=342 reply_cookie=6 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=341 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=7 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.8 path=n/a interface=n/a member=n/a  cookie=343 reply_cookie=7 signature=a{sv} error-name=n/a error-message=n/a
+Got message type=signal sender=:1.0 destination=n/a path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged  cookie=344 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=8 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=:1.0 destination=:1.8 path=n/a interface=n/a member=n/a  cookie=348 reply_cookie=8 signature=a{sv} error-name=n/a error-message=n/a
+Bus n/a: changing state RUNNING → CLOSED
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5ms
+             CPU time consumed: 5ms
+                   Memory peak: 2.2M (swap: 0B)
+Bus n/a: changing state UNSET → OPENING
+sd-bus: starting bus by connecting to /run/systemd/private...
+Bus n/a: changing state OPENING → AUTHENTICATING
+Showing one /org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice
+Bus n/a: changing state AUTHENTICATING → RUNNING
+Sent message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/test_2dexecdir_2dlpe_2eservice interface=org.freedesktop.DBus.Properties member=GetAll cookie=1 reply_cookie=0 signature=s error-name=n/a error-message=n/a
+Got message type=method_return sender=org.freedesktop.systemd1 destination=n/a path=n/a interface=n/a member=n/a  cookie=1 reply_cookie=1 signature=a{sv} error-name=n/a error-message=n/a
+Unit test-execdir-lpe.service could not be found.
+Bus n/a: changing state RUNNING → CLOSED
+   unit result: 0 (0=success; fixed systemd would be 238/STATE_DIRECTORY)
+== [5] after: root-owned tree was recursively chowned to testuser by PID1 ==
+db: testuser:testuser 755
+secret: testuser:testuser 600
+   testuser reading previously root-only secret:
+   testuser: TOP-SECRET-ROOT-ONLY
+   testuser writing into the previously root-only directory:
+total 20
+drwxr-xr-x 2 testuser testuser 4096 Dec 17 09:54 .
+drwxr-xr-x 3 root     root     4096 Dec 17 09:54 ..
+-rw-r--r-- 1 testuser testuser    6 Dec 17 09:54 pwned
+-rwx------ 1 testuser testuser   27 Dec 17 09:54 root-helper.sh
+-rw------- 1 testuser testuser   21 Dec 17 09:54 secret
